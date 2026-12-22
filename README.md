@@ -13,30 +13,22 @@
 <i>Three drones plan routes around buildings while the browser shows them live over WebSockets.</i></p>
 
 <p align="center">
-  <a href="https://drone-sim-901y.onrender.com"><b>🚁 Live demo</b></a> |
-  <a href="#-quickstart"><b>💻 Quickstart</b></a> |
-  <a href="#️-pipeline"><b>🛠️ Pipeline</b></a>
+  <a href="https://drone-sim-901y.onrender.com"><b>Live demo</b></a> |
+  <a href="#quickstart"><b>Quickstart</b></a> |
+  <a href="#pipeline"><b>Pipeline</b></a>
 </p>
 
----
+<p align="center"><img src="docs/assets/divider.svg" alt="" width="100%"></p>
 
-## 📸 The dashboard
+## The dashboard
 
 <p align="center"><img src="dashboard.png" alt="The 3D dashboard with drone paths over a city" width="90%"></p>
 
----
+<p align="center"><img src="docs/assets/divider.svg" alt="" width="100%"></p>
 
-## 🛠️ Pipeline
+## Pipeline
 
-```mermaid
-flowchart LR
-    A["City grid<br/>environment.py"] --> B["3D RRT*<br/>planner.py"]
-    B --> C["B-spline smoothing"]
-    C --> D["WebSocket<br/>server.py"]
-    D --> E["Three.js dashboard<br/>index.html"]
-    C --> F["Clustering<br/>clustering.py"]
-    F --> E
-```
+<p align="center"><img src="docs/assets/flow.svg" alt="Animated diagram of how Multi-Drone 3D Path Optimizer works" width="100%"></p>
 
 | Part | What it does |
 |---|---|
@@ -46,9 +38,9 @@ flowchart LR
 | **Clustering** | k-Means and DBSCAN group paths from many runs; PCA plots them in 2D |
 | **Editor** | Change building heights, add obstacles, generate a new city |
 
----
+<p align="center"><img src="docs/assets/divider.svg" alt="" width="100%"></p>
 
-## 💻 Quickstart
+## Quickstart
 
 Needs Python 3.8+ and a browser with WebGL.
 
@@ -69,9 +61,9 @@ Open **http://localhost:8000**.
 | Settings | Menu, top left |
 | Telemetry | Logs panel, top right |
 
----
+<p align="center"><img src="docs/assets/divider.svg" alt="" width="100%"></p>
 
-## 🗂️ Repository
+## Repository
 
 ```text
 server.py         FastAPI app: REST, WebSocket, simulation state
@@ -83,8 +75,8 @@ test_planner.py   planner tests
 render.yaml       deployment on Render
 ```
 
----
+<p align="center"><img src="docs/assets/divider.svg" alt="" width="100%"></p>
 
-## 📄 License
+## License
 
 MIT

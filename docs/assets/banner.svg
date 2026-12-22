@@ -1,10 +1,24 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" role="img" aria-label="Multi-Drone 3D Path Optimizer">
-  <rect width="1200" height="280" rx="18" fill="#FBF7EE"/>
-  <g stroke="#E4DCC8" stroke-width="1"><path d="M0 40H1200"/><path d="M0 80H1200"/><path d="M0 120H1200"/><path d="M0 160H1200"/><path d="M0 200H1200"/><path d="M0 240H1200"/></g>
-  <path d="M86 0V280" stroke="#0EA5A4" stroke-width="3" opacity=".55"/>
-  <circle cx="1080" cy="70" r="46" fill="#0EA5A4" opacity=".18"/>
-  <circle cx="1122" cy="118" r="24" fill="#0EA5A4" opacity=".35"/>
-  <text x="120" y="142" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="42" font-weight="800" fill="#1A1A1A">Multi-Drone 3D Path Optimizer</text>
-  <rect x="120" y="166" width="150" height="8" rx="4" fill="#0EA5A4"/>
-  <text x="120" y="218" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="26" fill="#4A463D">RRT* planning, B-spline smoothing, live 3D view</text>
-</svg>
+<style>
+.b{animation:float 6s ease-in-out infinite}
+.t{animation:rise .9s ease-out both}
+.s{animation:rise .9s .3s ease-out both}
+.u{transform-origin:120px 0;animation:grow 1s .5s ease-out both}
+.w{animation:drift 9s linear infinite}
+@keyframes float{50%{transform:translateY(-16px)}}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+@keyframes grow{from{transform:scaleX(0)}}
+@keyframes drift{to{transform:translateX(-400px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.dot{display:none}}
+</style>
+<clipPath id="c"><rect width="1200" height="280" rx="18"/></clipPath>
+<g clip-path="url(#c)">
+<rect width="1200" height="280" fill="#FBF7EE"/>
+<g stroke="#E4DCC8"><path d="M0 40H1200"/><path d="M0 80H1200"/><path d="M0 120H1200"/><path d="M0 160H1200"/><path d="M0 200H1200"/><path d="M0 240H1200"/></g>
+<path d="M86 0V280" stroke="#0EA5A4" stroke-width="3" opacity=".55"/>
+<path class="w" d="M0 252 q50 -22 100 0 t100 0 q50 -22 100 0 t100 0 q50 -22 100 0 t100 0 q50 -22 100 0 t100 0 q50 -22 100 0 t100 0 q50 -22 100 0 t100 0 q50 -22 100 0 t100 0 q50 -22 100 0 t100 0 V280H0Z" fill="#0EA5A4" opacity=".14"/>
+<circle class="b" cx="1075" cy="80" r="48" fill="#0EA5A4" opacity="0.18" style="animation-delay:-0s"/><circle class="b" cx="1122" cy="140" r="24" fill="#0EA5A4" opacity="0.35" style="animation-delay:-2s"/><circle class="b" cx="1010" cy="190" r="16" fill="#0EA5A4" opacity="0.3" style="animation-delay:-4s"/><circle class="b" cx="950" cy="66" r="9" fill="#0EA5A4" opacity="0.45" style="animation-delay:-1s"/>
+<text class="t" x="120" y="138" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="44" font-weight="800" fill="#1A1A1A">Multi-Drone 3D Path Optimizer</text>
+<rect class="u" x="120" y="162" width="160" height="8" rx="4" fill="#0EA5A4"/>
+<text class="s" x="120" y="214" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="26" fill="#4A463D">RRT* planning, B-spline smoothing, live 3D view</text>
+</g></svg>

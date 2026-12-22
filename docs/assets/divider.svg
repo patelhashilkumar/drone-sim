@@ -1,0 +1,3 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 12" aria-hidden="true">
+<style>.l{animation:m 1.2s linear infinite}@keyframes m{to{stroke-dashoffset:-32}}@media (prefers-reduced-motion:reduce){*{animation:none!important}.dot{display:none}}</style>
+<path class="l" d="M4 6H1196" stroke="#0EA5A4" stroke-width="4" stroke-linecap="round" stroke-dasharray="14 18" fill="none"/></svg>

@@ -1,83 +1,90 @@
-# Multi-Drone 3D Path Optimizer
+<p align="center">
+  <img src="docs/assets/banner.svg" alt="Multi-Drone 3D Path Optimizer" width="100%">
+</p>
 
-A high-performance simulation platform for real-time multi-drone 3D path optimization. The system utilizes the RRT* (Rapidly-exploring Random Tree Star) algorithm for pathfinding and B-Spline curves for trajectory smoothing. It features an interactive Three.js dashboard with live WebSocket telemetry and unsupervised learning capabilities for flight-path analysis.
+<p align="center">
+  <img alt="Python: FastAPI + Uvicorn" src="https://img.shields.io/badge/Python-FastAPI%20%2B%20Uvicorn-009688?logo=fastapi&logoColor=white">
+  <img alt="planner: 3D RRT*" src="https://img.shields.io/badge/planner-3D%20RRT%2A-1A1A1A">
+  <img alt="3D: Three.js r128" src="https://img.shields.io/badge/3D-Three.js%20r128-000000?logo=threedotjs&logoColor=white">
+  <img alt="analysis: k-Means + DBSCAN + PCA" src="https://img.shields.io/badge/analysis-k--Means%20%2B%20DBSCAN%20%2B%20PCA-F7931E?logo=scikitlearn&logoColor=white">
+</p>
 
-Live Demo: [drone-sim-901y.onrender.com](https://drone-sim-901y.onrender.com)
+<p align="center"><b>Real-time 3D path optimisation for a fleet of drones</b><br>
+<i>Three drones plan routes around buildings while the browser shows them live over WebSockets.</i></p>
 
-![Dashboard](dashboard.png)
+<p align="center">
+  <a href="https://drone-sim-901y.onrender.com"><b>🚁 Live demo</b></a> |
+  <a href="#-quickstart"><b>💻 Quickstart</b></a> |
+  <a href="#️-pipeline"><b>🛠️ Pipeline</b></a>
+</p>
 
-## Core Features
+---
 
-### Path Planning and Optimization
-* **3D RRT* Algorithm**: Implements asymptotically optimal path planning in continuous 3D space, ensuring efficient navigation around complex obstacles.
-* **Energy-Aware Cost Model**: Optimizes flight paths based on total Euclidean distance, altitude changes, and simulated wind drag factors.
-* **B-Spline Trajectory Smoothing**: Automatically converts raw RRT* waypoints into smooth, flyable, and aerodynamically sound trajectories.
+## 📸 The dashboard
 
-### Unsupervised Learning Analysis
-* **Flight-Path Clustering**: Uses k-Means and DBSCAN algorithms to identify common route patterns and anomalies across multiple simulation runs.
-* **Manifold Learning**: Employs Principal Component Analysis (PCA) to reduce high-dimensional path data into 2D scatter plots for intuitive visualization of flight clusters.
-* **Representative Centroids**: Automatically calculates the mean path (centroid) for each identified cluster to highlight dominant navigation strategies.
+<p align="center"><img src="dashboard.png" alt="The 3D dashboard with drone paths over a city" width="90%"></p>
 
-### Interactive Simulation Environment
-* **Real-Time Visualization**: Powered by Three.js (r128), providing a full-screen 3D dashboard with fluid camera controls and high-fidelity quadcopter models.
-* **Dynamic Environment Editor**: Allows users to modify building heights, place new obstacles, and generate randomized city layouts in real-time.
-* **WebSocket Telemetry**: Provides a low-latency bidirectional stream for live path updates, fleet telemetry, and simulation logs.
+---
 
-## Technical Specifications
+## 🛠️ Pipeline
 
-| Layer | Technology |
+```mermaid
+flowchart LR
+    A["City grid<br/>environment.py"] --> B["3D RRT*<br/>planner.py"]
+    B --> C["B-spline smoothing"]
+    C --> D["WebSocket<br/>server.py"]
+    D --> E["Three.js dashboard<br/>index.html"]
+    C --> F["Clustering<br/>clustering.py"]
+    F --> E
+```
+
+| Part | What it does |
 |---|---|
-| **Backend** | Python 3.8+, FastAPI, Uvicorn |
-| **Logic/Mathematics** | NumPy, SciPy (B-Splines), Scikit-Learn (Clustering) |
-| **Frontend** | HTML5, TailwindCSS, Three.js |
-| **Communication** | WebSockets (Real-time), REST API |
-| **Deployment** | Render (Web Service) |
+| **Path planning** | RRT* searches continuous 3D space around obstacles |
+| **Energy-aware cost** | Weighs distance, altitude change and wind drag |
+| **Smoothing** | B-splines turn waypoints into flyable curves |
+| **Clustering** | k-Means and DBSCAN group paths from many runs; PCA plots them in 2D |
+| **Editor** | Change building heights, add obstacles, generate a new city |
 
-## Getting Started
+---
 
-### Prerequisites
-* Python 3.8 or higher
-* Modern web browser with WebGL support
+## 💻 Quickstart
 
-### Local Installation
+Needs Python 3.8+ and a browser with WebGL.
 
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/patelhashilkumar/drone-sim.git
-   cd drone-sim
-   ```
+```bash
+git clone https://github.com/patelhashilkumar/drone-sim.git
+cd drone-sim
+pip install -r requirements.txt
+python server.py
+```
 
-2. Install the required Python dependencies:
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-3. Launch the simulation server:
-   ```bash
-   python server.py
-   ```
-
-4. Access the dashboard:
-   Open `http://localhost:8000` in your web browser. The server automatically redirects to the interactive 3D interface.
-
-## Control Interface
+Open **http://localhost:8000**.
 
 | Action | Input |
 |---|---|
-| **Orbit / Rotate** | Left-click + Drag |
-| **Pan** | Middle-click + Drag |
-| **Zoom** | Scroll wheel |
-| **Open Settings** | Hamburger menu (top-left) |
-| **View Telemetry** | Logs panel (top-right) |
+| Orbit | Left-click + drag |
+| Pan | Middle-click + drag |
+| Zoom | Scroll wheel |
+| Settings | Menu, top left |
+| Telemetry | Logs panel, top right |
 
-## Project Architecture
+---
 
-* **server.py**: Main FastAPI entry point handling WebSocket connections, REST endpoints, and simulation state.
-* **planner.py**: Implementation of the RRT* algorithm and B-Spline trajectory smoothing logic.
-* **clustering.py**: Unsupervised learning pipeline for path resampling, feature extraction, and clustering.
-* **environment.py**: Spatial management system for 3D grid bounds, obstacle collision detection, and city generation.
-* **index.html**: Unified frontend containing the Three.js rendering engine and UI components.
+## 🗂️ Repository
 
-## License
+```text
+server.py         FastAPI app: REST, WebSocket, simulation state
+planner.py        RRT* and B-spline smoothing
+clustering.py     path resampling, clustering, PCA
+environment.py    grid bounds, collisions, city generation
+index.html        the dashboard
+test_planner.py   planner tests
+render.yaml       deployment on Render
+```
 
-This project is licensed under the MIT License.
+---
+
+## 📄 License
+
+MIT

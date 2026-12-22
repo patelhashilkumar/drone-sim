@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" role="img" aria-label="Multi-Drone 3D Path Optimizer">
+  <rect width="1200" height="280" rx="18" fill="#FBF7EE"/>
+  <g stroke="#E4DCC8" stroke-width="1"><path d="M0 40H1200"/><path d="M0 80H1200"/><path d="M0 120H1200"/><path d="M0 160H1200"/><path d="M0 200H1200"/><path d="M0 240H1200"/></g>
+  <path d="M86 0V280" stroke="#0EA5A4" stroke-width="3" opacity=".55"/>
+  <circle cx="1080" cy="70" r="46" fill="#0EA5A4" opacity=".18"/>
+  <circle cx="1122" cy="118" r="24" fill="#0EA5A4" opacity=".35"/>
+  <text x="120" y="142" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="42" font-weight="800" fill="#1A1A1A">Multi-Drone 3D Path Optimizer</text>
+  <rect x="120" y="166" width="150" height="8" rx="4" fill="#0EA5A4"/>
+  <text x="120" y="218" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="26" fill="#4A463D">RRT* planning, B-spline smoothing, live 3D view</text>
+</svg>
